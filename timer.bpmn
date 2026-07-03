@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="c239e50" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+  <bpmn:process id="Process_15mh8z5" name="timer" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Mulai Proses">
+      <bpmn:outgoing>Flow_01ictqe</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_0jcgfw7" name="Proses A">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="process-a" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_01ictqe</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wen3ss</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_01ictqe" sourceRef="StartEvent_1" targetRef="Activity_0jcgfw7" />
+    <bpmn:serviceTask id="processB" name="Proses B">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="process-b" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0wen3ss</bpmn:incoming>
+      <bpmn:outgoing>Flow_0toev81</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0wen3ss" sourceRef="Activity_0jcgfw7" targetRef="processB" />
+    <bpmn:serviceTask id="processC" name="Proses C">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="process-d" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1xjc02e</bpmn:incoming>
+      <bpmn:outgoing>Flow_1a2vnjo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="processD" name="Proses D">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="process-d" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1a2vnjo</bpmn:incoming>
+      <bpmn:outgoing>Flow_1euen9a</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1a2vnjo" sourceRef="processC" targetRef="processD" />
+    <bpmn:endEvent id="Event_1c8owx0" name="Proses Selesai">
+      <bpmn:incoming>Flow_1euen9a</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1euen9a" sourceRef="processD" targetRef="Event_1c8owx0" />
+    <bpmn:sequenceFlow id="Flow_0toev81" sourceRef="processB" targetRef="Event_13twudf" />
+    <bpmn:sequenceFlow id="Flow_1xjc02e" sourceRef="Event_13twudf" targetRef="processC" />
+    <bpmn:intermediateCatchEvent id="Event_13twudf">
+      <bpmn:incoming>Flow_0toev81</bpmn:incoming>
+      <bpmn:outgoing>Flow_1xjc02e</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1yrrxhy">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT30S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_15mh8z5">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="150" y="100" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="136" y="143" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jcgfw7_di" bpmnElement="Activity_0jcgfw7">
+        <dc:Bounds x="240" y="78" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1h0bq4z_di" bpmnElement="processB">
+        <dc:Bounds x="400" y="78" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1lsovk7_di" bpmnElement="processC">
+        <dc:Bounds x="660" y="78" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1mujvj5_di" bpmnElement="processD">
+        <dc:Bounds x="820" y="78" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1c8owx0_di" bpmnElement="Event_1c8owx0">
+        <dc:Bounds x="982" y="100" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="963" y="143" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_06rnc0y_di" bpmnElement="Event_13twudf">
+        <dc:Bounds x="562" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_01ictqe_di" bpmnElement="Flow_01ictqe">
+        <di:waypoint x="186" y="118" />
+        <di:waypoint x="240" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wen3ss_di" bpmnElement="Flow_0wen3ss">
+        <di:waypoint x="340" y="118" />
+        <di:waypoint x="400" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1a2vnjo_di" bpmnElement="Flow_1a2vnjo">
+        <di:waypoint x="760" y="118" />
+        <di:waypoint x="820" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1euen9a_di" bpmnElement="Flow_1euen9a">
+        <di:waypoint x="920" y="118" />
+        <di:waypoint x="982" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0toev81_di" bpmnElement="Flow_0toev81">
+        <di:waypoint x="500" y="118" />
+        <di:waypoint x="562" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1xjc02e_di" bpmnElement="Flow_1xjc02e">
+        <di:waypoint x="598" y="118" />
+        <di:waypoint x="660" y="118" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
